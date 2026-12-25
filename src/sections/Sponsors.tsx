@@ -59,7 +59,11 @@ const GOLD: Slot[] = [
 ];
 
 const SILVER: Slot[] = [
-  { name: "Manulife", href: "https://www.manulife.ca/", logo: manulife },
+  {
+    name: "Manulife | John Hancock",
+    href: "https://www.manulife.ca/",
+    logo: manulife,
+  },
   { name: "Tailscale", href: "https://tailscale.com/", logo: tailscale },
 ];
 
@@ -113,8 +117,8 @@ const MOBILE: Shelf[] = [
 ];
 
 const SHELF_STACK: Record<Size, string> = {
-  xlarge: "text-[min(25vw,6.25rem)] md:text-[max(1.375rem,8vw)]",
-  large: "text-[min(16.5vw,4.125rem)] md:text-[max(1.25rem,5vw)]",
+  xlarge: "text-[min(22vw,5.5rem)] md:text-[max(1.375rem,8vw)]",
+  large: "text-[min(16vw,4rem)] md:text-[max(1.25rem,5vw)]",
   medium: "text-[min(13.5vw,3.375rem)] md:text-[max(1.125rem,4.6vw)]",
   small: "text-[min(11vw,2.75rem)] md:text-[max(1rem,4.2vw)]",
 };
@@ -188,7 +192,7 @@ function Logo({ slot }: { slot: Slot }) {
 function Column({ shelves }: { shelves: Shelf[] }) {
   return (
     <div className="relative isolate flex flex-1 flex-col items-center text-white">
-      {["left-[5%]", "right-[5%]"].map((side) => (
+      {["left-[3%] md:left-[5%]", "right-[3%] md:right-[5%]"].map((side) => (
         <span
           key={side}
           aria-hidden
