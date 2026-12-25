@@ -1,26 +1,27 @@
 import Image, { type StaticImageData } from "next/image";
 import { Fragment } from "react";
 
-import onePassword from "~/assets/sponsors/past/1password.svg";
-import accenture from "~/assets/sponsors/past/accenture.svg";
-import beeceptor from "~/assets/sponsors/past/beeceptor.png";
-import figma from "~/assets/sponsors/past/figma.svg";
-import incogni from "~/assets/sponsors/past/incogni.svg";
-import intuit from "~/assets/sponsors/past/intuit.svg";
-import jamesDyson from "~/assets/sponsors/past/jamesdyson.svg";
-import manulife from "~/assets/sponsors/past/manulife.svg";
-import mcmaster from "~/assets/sponsors/past/mcmaster.svg";
-import mes from "~/assets/sponsors/past/mes.svg";
-import mongodb from "~/assets/sponsors/past/mongodb.png";
-import moorcheh from "~/assets/sponsors/past/moorcheh.png";
-import nexosai from "~/assets/sponsors/past/nexosai.png";
-import nordpass from "~/assets/sponsors/past/nordpass.svg";
-import nordprotect from "~/assets/sponsors/past/nordprotect.png";
-import nordvpn from "~/assets/sponsors/past/nordvpn.svg";
-import saily from "~/assets/sponsors/past/saily.svg";
-import swift from "~/assets/sponsors/past/swift.svg";
-import tailscale from "~/assets/sponsors/past/tailscale.svg";
-import vercel from "~/assets/sponsors/past/vercel.svg";
+import accenture from "~/assets/sponsors/current/accenture.png";
+import adaption from "~/assets/sponsors/current/adaption.png";
+import backboard from "~/assets/sponsors/current/backboard.png";
+import dotcv from "~/assets/sponsors/current/dotcv.svg";
+import genesys from "~/assets/sponsors/current/genesys.png";
+import incogni from "~/assets/sponsors/current/incogni.png";
+import jamesDyson from "~/assets/sponsors/current/jamesdyson.png";
+import johnnysCafe from "~/assets/sponsors/current/johnnyscafe.svg";
+import manulife from "~/assets/sponsors/current/manulife.svg";
+import nordpass from "~/assets/sponsors/current/nordpass.png";
+import nordvpn from "~/assets/sponsors/current/nordvpn.png";
+import otpp from "~/assets/sponsors/current/otpp.png";
+import prune from "~/assets/sponsors/current/prune.png";
+import saily from "~/assets/sponsors/current/saily.png";
+import tailscale from "~/assets/sponsors/current/tailscale.svg";
+import teaHut from "~/assets/sponsors/current/teahut.svg";
+import tenstorrent from "~/assets/sponsors/current/tenstorrent.svg";
+import tinkered from "~/assets/sponsors/current/tinkered.svg";
+import wsp from "~/assets/sponsors/current/wsp.png";
+import mcmaster from "~/assets/sponsors/current/mcmaster.svg";
+import mes from "~/assets/sponsors/current/mes.svg";
 import carDino from "~/assets/sponsors/car-dino.svg";
 import windowBottom from "~/assets/sponsors/window-bottom.svg";
 import windowTop from "~/assets/sponsors/window-top.svg";
@@ -44,7 +45,6 @@ const CAR_DINO: Mascot = {
   className: "mx-auto w-[95%] translate-y-[0.5vw]",
 };
 
-// Last year's (DeltaHacks 12) sponsors.
 const GOLD: Slot[] = [
   {
     name: "McMaster Engineering Society",
@@ -59,6 +59,7 @@ const GOLD: Slot[] = [
 ];
 
 const SILVER: Slot[] = [
+  { name: "Manulife", href: "https://www.manulife.ca/", logo: manulife },
   { name: "Tailscale", href: "https://tailscale.com/", logo: tailscale },
 ];
 
@@ -69,42 +70,38 @@ const BRONZE: Slot[] = [
     href: "https://www.jamesdysonaward.org/",
     logo: jamesDyson,
   },
-  { name: "Intuit", href: "https://www.intuit.com/", logo: intuit },
-  { name: "Manulife", href: "https://www.manulife.ca/", logo: manulife },
+  { name: "Genesys", href: "https://www.genesys.com/", logo: genesys },
+  {
+    name: "Ontario Teachers' Pension Plan",
+    href: "https://www.otpp.com/",
+    logo: otpp,
+  },
+  { name: "Tenstorrent", href: "https://tenstorrent.com/", logo: tenstorrent },
+  { name: "WSP", href: "https://www.wsp.com/", logo: wsp },
 ];
 
 const IN_KIND: Slot[] = [
-  { name: "Vercel", href: "https://vercel.com/", logo: vercel },
-  {
-    name: "Swift",
-    href: "https://developer.apple.com/swift-student-challenge/",
-    logo: swift,
-  },
-  { name: "Moorcheh", href: "https://www.moorcheh.ai/", logo: moorcheh },
-  { name: "Figma", href: "https://www.figma.com/", logo: figma },
-  { name: "1Password", href: "https://www.1password.com/", logo: onePassword },
+  { name: "Backboard.io", href: "https://backboard.io/", logo: backboard },
+  { name: "Tinkered", href: "https://tinkered.ai/", logo: tinkered },
   { name: "NordVPN", href: "https://nordvpn.com/hackathons", logo: nordvpn },
   { name: "NordPass", href: "https://nordpass.com/", logo: nordpass },
-  { name: "Incogni", href: "https://incogni.com/", logo: incogni },
   { name: "Saily", href: "https://saily.com/", logo: saily },
-  { name: "nexos.ai", href: "https://nexos.ai/", logo: nexosai },
-  { name: "Nord Protect", href: "https://nordprotect.com/", logo: nordprotect },
-  { name: "Beeceptor", href: "https://beeceptor.com/", logo: beeceptor },
-  { name: "MongoDB", href: "https://www.mongodb.com/", logo: mongodb },
+  { name: "Incogni", href: "https://incogni.com/", logo: incogni },
+  { name: "Prune", href: "https://www.withprune.com/", logo: prune },
+  { name: "Adaption", href: "https://adaptionlabs.ai/", logo: adaption },
+  { name: ".cv domains", href: "https://ola.cv/", logo: dotcv },
+  { name: "Johnny's Cafe", logo: johnnysCafe },
+  { name: "Tea Hut", logo: teaHut },
 ];
-
-// Desktop splits in-kind across both columns so their heights stay close.
-const IN_KIND_LEFT = 10;
 
 const COLUMNS: Shelf[][] = [
   [
     { size: "large", slots: SILVER, mascot: GEAR_DINO },
-    { size: "small", slots: IN_KIND.slice(0, IN_KIND_LEFT) },
+    { size: "small", slots: IN_KIND },
   ],
   [
     { size: "xlarge", slots: GOLD },
     { size: "medium", slots: BRONZE, mascot: CAR_DINO },
-    { size: "small", slots: IN_KIND.slice(IN_KIND_LEFT) },
   ],
 ];
 
@@ -116,9 +113,9 @@ const MOBILE: Shelf[] = [
 ];
 
 const SHELF_STACK: Record<Size, string> = {
-  xlarge: "text-[min(24vw,6rem)] md:text-[max(1.375rem,6vw)]",
-  large: "text-[min(19vw,4.75rem)] md:text-[max(1.25rem,5.4vw)]",
-  medium: "text-[min(15vw,3.75rem)] md:text-[max(1.125rem,4.8vw)]",
+  xlarge: "text-[min(25vw,6.25rem)] md:text-[max(1.375rem,8vw)]",
+  large: "text-[min(16.5vw,4.125rem)] md:text-[max(1.25rem,5vw)]",
+  medium: "text-[min(13.5vw,3.375rem)] md:text-[max(1.125rem,4.6vw)]",
   small: "text-[min(11vw,2.75rem)] md:text-[max(1rem,4.2vw)]",
 };
 
@@ -229,7 +226,7 @@ export default function Sponsors() {
     <section
       id="sponsors"
       aria-labelledby="sponsors-heading"
-      className="relative w-full scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#3C2520_0%,#7C5A4A_50%,#F3F2F1_100%)] px-[11vw] pt-[13vw] pb-[6vw] md:min-h-[116.94vw] md:pt-[7vw]"
+      className="relative w-full scroll-mt-20 overflow-hidden bg-[linear-gradient(180deg,#3C2520_0%,#7C5A4A_50%,#8F6E5E_calc(100%-max(18vw,8rem)),#F3F2F1_100%)] px-[11vw] pt-[13vw] pb-28 md:min-h-[116.94vw] md:pt-[7vw] md:pb-[6vw]"
     >
       {/* Shadow under the Speakers wood panel so the seam fades instead of cutting. */}
       <div
@@ -238,9 +235,9 @@ export default function Sponsors() {
       />
       <h2
         id="sponsors-heading"
-        className="font-display relative z-30 text-center text-[max(1.0625rem,1.7vw)] text-white"
+        className="font-display relative z-30 text-center text-[max(1.75rem,3.2vw)] text-white"
       >
-        Last Year&apos;s Sponsors
+        Our Sponsors
       </h2>
       <div className="relative z-20 mt-[13.5vw] hidden items-start justify-center gap-[1.85vw] md:flex">
         {COLUMNS.map((shelves, columnIndex) => (
